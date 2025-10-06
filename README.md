@@ -2,7 +2,7 @@
 
 ###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo pposteriormente.  
 
-> **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. 
+> **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. 🤣😂
 kkkkkkkkkkkk [Brincadeira!!!] 
 Não sou o autor desse script. 
 Eu apenas dei uma melhorada no código usando a 'Gemini PRO' 
