@@ -27,11 +27,11 @@ O script depende de um conjunto de arquivos para sua configuração, operação 
    -  ```user_session.session``` **(Sessão do Telegram)**
         ◦ Arquivo gerado pelo Pyrogram após o primeiro login bem-sucedido. Ele armazena a sua sessão autenticada, evitando que você precise fazer login a cada execução. **Nunca compartilhe este arquivo**. 
 
-###3. Instalação e Configuração 
+###3. Instalação e Configuração
+
 **3.1. Instalação de Dependências**
 O script requer a biblioteca Pyrogram. Para instalá-la, execute o seguinte comando no seu terminal:
-    ```pip install pyrogram tgcrypto
-    ```
+    ```pip install pyrogram tgcrypto```
 
 **3.2. Configuração Inicial** (```send_config.json```)
 
