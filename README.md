@@ -76,7 +76,7 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
    
 	- ```[2025-10-06 16:37:01] [11350] Bot respondeu que o arquivo não existe (ID inválido)``` 90% das menssagens como esta significa que não existe um arquivo a ser transferido e portanto no seu app Telegram irá aparecer a mensagem: ```"Desculpe, não encontrei nenhum arquivo com esse ID."```. Durante a varredura também será sinalizado no seu app do Telegram com essa mesma mensagem.
 
-#### - Alterando a quantidade de verificações antes so script desistir de um número e passar para o próximo. Altere a Linha nº349 do arquivo: ```send.py``` max_verification_retries = 1 # Define o número de tentativas de verificação para n vezes. Recomendado deixar no mínimo '1' uma vez. Em '0' zero é possivel que o arquivo não será transferido. Quanto maior for o número de tentativas, mais lento será o processo do script.
+#### Alterando a quantidade de verificações antes so script desistir de um número e passar para o próximo. Altere a Linha nº349 do arquivo: ```send.py``` max_verification_retries = 1 # Define o número de tentativas de verificação para n vezes. Recomendado deixar no mínimo '1' uma vez. Em '0' zero é possivel que o arquivo não será transferido. Quanto maior for o número de tentativas, mais lento será o processamento do script e mais demoradodo será a excução do script. 
 
 
 ### 5. Lógica e Funcionalidades Detalhadas
