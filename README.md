@@ -8,7 +8,7 @@ Não sou o autor desse script. 😆
 Eu apenas dei uma melhorada no código usando a 'Gemini PRO' 😎 Só na Vibe-Code!!!🤣😂😆
 O arquivo original se encontra neste repositório com o nome: "send_ORIGINAL.py" e também está desponivel a Release zipado do mesmo.
 
-> **Se você entende sobre como programar com Python, recomendo que você LEIA este Código que a GeminiPRO criou, você vai se SURPREENDER com o Código em Nível LUCIFERIANO👿🤘 que ela foi capaz de criar.**
+> **Se você entende sobre como programar com Python, recomendo que você LEIA este Código que a GeminiPRO criou, você vai se SURPREENDER com o Código em Nível LUCIFERIANO👿🤘 que ela foi capaz de criar com os meus comandos.😎**
 
 ###  1. Visão Geral e Objetivo
 O **send_corrigido.py** é um script de automação robusto para o Telegram, projetado para realizar a seguinte tarefa: solicitar arquivos sequencialmente a um bot de origem (informando um número de catálogo) e encaminhar as respostas recebidas para um canal de destino privado.
