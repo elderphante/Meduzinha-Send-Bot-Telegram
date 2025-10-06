@@ -1,6 +1,6 @@
 # Documentação Completa do Script de Transferência (send.py vulgo: Meduzinha)
 
-###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo posteriormente.  
+###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo pposteriormente.  
 
 > **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. 
 kkkkkkkkkkkk [Brincadeira!!!] 
@@ -17,7 +17,7 @@ O script depende de um conjunto de arquivos para sua configuração, operação 
          ◦ Arquivo **JSON** onde todas as configurações do usuário são armazenadas (credenciais da API, IDs, intervalos, etc.). É o cérebro da configuração.
 		 
    -   ```arquivos_disponiveis.txt``` **(O Catálogo Mestre)** 
-         ◦ Este arquivo está disponível com o bot. O bot "@exemplo_bot" é quem disponibilizará esse arquivo ou o autor do bot "@exemplo_bot". O usuário precisa solicitar esse arquivo ou uma lista numérica ao bot "@exemplo_bot". Caso o arquivo disponibilizado tenha outro nome é necessário renomear para “arquivos_disponiveis.txt” caso contrário o script não irá funcionar. 
+         ◦ Este arquivo está disponível com o bot. O bot ```"@exemplo_bot"``` é quem disponibilizará esse arquivo ou o autor do bot ```"@exemplo_bot"```. O usuário precisa solicitar esse arquivo ou uma lista numérica ao bot ```"@exemplo_bot"```. Caso o arquivo disponibilizado tenha outro nome é necessário renomear para ```“arquivos_disponiveis.txt”``` caso contrário o script não irá funcionar. 
         ◦ Este arquivo de texto contém a lista completa de TODOS os números de arquivo que o bot de origem reconhece. O script usa este arquivo como a "fonte da verdade" para saber quais números deve solicitar. Isso é essencial para a lógica anti-loop.
 		
    -   ```progress.json```** (Controle de Progresso)**
@@ -58,21 +58,22 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
  ```python send_corrigido.py``` 
 4. O script apresentará um menu para escolher o modo de operação.
 
-**Modos de Operação**
+**Modos de Operação** 
 
-    ** 1. Procedimento Padrão**: Executa a transferência para o intervalo de números definido em ```send_config.json```, pulando os que já foram feitos (conforme ```progress.json```).
-     **2. Varredura de Falhas**: Lê o ```transferencia_log.txt```, identifica todos os itens que falharam em execuções anteriores e tenta processá-los novamente.
+- **Procedimento Padrão**: Executa a transferência para o intervalo de números definido em ```send_config.json```, pulando os que já foram feitos (conforme ```progress.json```). 
+
+- **Varredura de Falhas**: Lê o ```transferencia_log.txt```, identifica todos os itens que falharam em execuções anteriores e tenta processá-los novamente.
 
 
 ### 5. Lógica e Funcionalidades Detalhadas
 
 #### PROCESSO 1: Detecção Inteligente de Erro do Bot
 
--     Problema: O bot pode responder que um arquivo não existe (ex: ```"Desculpe, não encontrei nenhum arquivo com esse ID."```). Se o script não entendesse isso, ele ficaria tentando repetidamente, perdendo tempo.
+-     **Problema**: O bot pode responder que um arquivo não existe (ex: ```"Desculpe, não encontrei nenhum arquivo com esse ID."```). Se o script não entendesse isso, ele ficaria tentando repetidamente, perdendo tempo.
 
--      Solução: O script agora lê ativamente as respostas de texto do bot. Se a mensagem de erro específica for detectada, ele imediatamente marca o item como "Fracasso (Arquivo Inexistente no bot)", salva o progresso e avança para o próximo número, sem fazer mais tentativas. 
+-      **Solução**: O script agora lê ativamente as respostas de texto do bot. Se a mensagem de erro específica for detectada, ele imediatamente marca o item como "Fracasso (Arquivo Inexistente no bot)", salva o progresso e avança para o próximo número, sem fazer mais tentativas. 
 
--      Detalhes Práticos do PROCESSO 1: se o numero "11799 (exemplo de numero)" digitado no bot "```@Pepeto_Med_guerra_bot```" gerar essa mensagem no bot: "Desculpe, não encontrei nenhum arquivo com esse ID." Você precisa criar um método para o script reconhecer essa mensagem gerada pelo bot. Se for identificado essa mensagem o script precisa digitar o numero posterior para não entrar em um Loop. 
+-      **Detalhes Práticos do PROCESSO 1**: se o numero "11799 (exemplo de numero)" digitado no bot ```"@exemplo_bot"``` gerar essa mensagem no bot: "Desculpe, não encontrei nenhum arquivo com esse ID." Você precisa criar um método para o script reconhecer essa mensagem gerada pelo bot. Se for identificado essa mensagem o script precisa digitar o numero posterior para não entrar em um Loop. 
 	
 #### PROCESSO 2: Lógica Anti-Loop com Catálogo Mestre
 
