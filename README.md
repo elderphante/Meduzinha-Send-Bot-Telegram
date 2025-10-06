@@ -1,14 +1,14 @@
 # Documentação Completa do Script de Transferência (send.py vulgo: Meduzinha)
 
-###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo pposteriormente.  
+###### ❔⁉❓Autor Desconhecido❔⁉❓: Caso seja identificado o autor editarei este arquivo pposteriormente.🤷‍♂️  
 
-> **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. 🤣😂
+> **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano👿🤘. 🤣😂
 kkkkkkkkkkkk [Brincadeira!!!] 
-Não sou o autor desse script. 
-Eu apenas dei uma melhorada no código usando a 'Gemini PRO' 
+Não sou o autor desse script. 😆
+Eu apenas dei uma melhorada no código usando a 'Gemini PRO' 😎 Só na Vibe-Code!!!🤣😂😆
 O arquivo original se encontra neste repositório com o nome: "send_ORIGINAL.py" e também está desponivel a Release zipado do mesmo.
 
-> **Se você entende sobre programar com Python, recomendo que você LEIA este Código que a GeminiPRO criou, você vai se SURPREENDER com o Código em Nível LUCIFERIANO que ela foi capaz de criar.**
+> **Se você entende sobre como programar com Python, recomendo que você LEIA este Código que a GeminiPRO criou, você vai se SURPREENDER com o Código em Nível LUCIFERIANO👿🤘 que ela foi capaz de criar.**
 
 ###  1. Visão Geral e Objetivo
 O **send_corrigido.py** é um script de automação robusto para o Telegram, projetado para realizar a seguinte tarefa: solicitar arquivos sequencialmente a um bot de origem (informando um número de catálogo) e encaminhar as respostas recebidas para um canal de destino privado.
@@ -117,3 +117,4 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
 
 - **Remoção das Tentativas de Verificação**: A verificação repetitiva de 3 tentativas foi removida. O script agora faz uma verificação única e mais robusta após o envio. Se a verificação falhar, ele registra o erro e continua, sem insistir desnecessariamente. 
 
+###APROVEITE!!😎
