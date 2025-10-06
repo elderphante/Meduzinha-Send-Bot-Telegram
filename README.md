@@ -1,6 +1,6 @@
 # Documentação Completa do Script de Transferência (send.py vulgo: Meduzinha)
 
-###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo pposteriormente.  
+###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo posteriormente.  
 
 > **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. 
 kkkkkkkkkkkk [Brincadeira!!!] 
