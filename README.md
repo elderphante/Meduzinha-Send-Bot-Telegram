@@ -68,7 +68,11 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
 
 - **Procedimento Padrão**: Executa a transferência para o intervalo de números definido em ```send_config.json```, pulando os que já foram feitos (conforme ```progress.json```). O Procedimento Padrão pode ser interrompido a qualquer momento e ao iniciar novamente irá retornar o funcionamento do ponto que parou. O arquivo  ```progress.json``` é responsável em registrar o ponto salvo a cada transação efetuada.
 
-- **Varredura de Falhas**: Lê o ```transferencia_log.txt```, identifica todos os itens que falharam em execuções anteriores e tenta processá-los novamente. Esse modo de operção é bom ser acionado em uma ocasião, quando houver muitas falhas e fracasso que pode ser visualizado no arquivo de Log ```transferencia_log.txt ```. Essa Varredura de Falhas é acionado automaticamente ao finalizar o Modo de Operação: do Procedimento Padrão, fazendo uma varredura de todas as falhas comentidas e registradas no arquivo de Log ```transferencia_log.txt ```.
+- **Varredura de Falhas**: Lê o ```transferencia_log.txt```, identifica todos os itens que falharam em execuções anteriores e tenta processá-los novamente. Esse modo de operção é bom ser acionado em uma ocasião, quando houver muitas falhas e fracasso que pode ser visualizado no arquivo de Log ```transferencia_log.txt ```. Essa Varredura de Falhas é acionado automaticamente ao finalizar o Modo de Operação: do Procedimento Padrão, fazendo uma varredura de todas as falhas comentidas e registradas no arquivo de Log ```transferencia_log.txt ```. Durante o processo de Varredura o script irá percorrer por todas as Falhas registradas no arquivo de Log ```transferencia_log.txt ```.
+
+- **Identificando as Falhas**: no arquivo ```transferencia_log.txt ``` com as seguintes nomeclaturas: 
+	- ```[2025-10-06 16:37:05] [CRÍTICO] Item 11410 falhou na verificação 0 vez(es). Será ignorado``` 90% das menssagens como esta significa que é um arquivo e ele não foi transferido, quando essa mensagem mostrar que arquivo foi verificado 2 vez(es) e foi ignorado.
+	- ```[2025-10-06 16:37:01] [11350] Bot respondeu que o arquivo não existe (ID inválido)``` 90% das menssagens como esta significa que não existe um arquivo a ser transferido e portanto no seu app Telegram irá aparecer a mensagem: ```"Desculpe, não encontrei nenhum arquivo com esse ID."```. Durante a varredura também será sinalizado no seu app do Telegram com essa mesma mensagem.
 
 
 ### 5. Lógica e Funcionalidades Detalhadas
