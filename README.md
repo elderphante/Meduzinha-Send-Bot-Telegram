@@ -1,4 +1,3 @@
-
 # Documentação Completa do Script de Transferência (send.py vulgo: Meduzinha)
 
 ###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo pposteriormente.  
@@ -15,18 +14,23 @@ O script evoluiu para se tornar uma ferramenta inteligente e resiliente, incorpo
 ### 2. Arquivos Essenciais
 O script depende de um conjunto de arquivos para sua configuração, operação e registro. É crucial que eles estejam no mesmo diretório do script.
    -   ```send_config.json``` **(Configuração Principal)**
-         ◦ Arquivo **JSON** onde todas as configurações do usuário são armazenadas (credenciais da API, IDs, intervalos, etc.). É o cérebro da configuração.
-		 
+         -  Arquivo **JSON** onde todas as configurações do usuário são armazenadas (credenciais da API, IDs, intervalos, etc.). É o cérebro da configuração.
+
    -   ```arquivos_disponiveis.txt``` **(O Catálogo Mestre)** 
-         ◦ Este arquivo está disponível com o bot. O bot ```"@exemplo_bot"``` é quem disponibilizará esse arquivo ou o autor do bot ```"@exemplo_bot"```. O usuário precisa solicitar esse arquivo ou uma lista numérica ao bot ```"@exemplo_bot"```. Caso o arquivo disponibilizado tenha outro nome é necessário renomear para ```“arquivos_disponiveis.txt”``` caso contrário o script não irá funcionar. 
-        ◦ Este arquivo de texto contém a lista completa de TODOS os números de arquivo que o bot de origem reconhece. O script usa este arquivo como a "fonte da verdade" para saber quais números deve solicitar. Isso é essencial para a lógica anti-loop.
-		
-   -   ```progress.json```** (Controle de Progresso)**
-        ◦ Salva o último número que foi processado com sucesso. Se o script for interrompido, ele lerá este arquivo para saber de onde deve continuar, evitando reprocessar itens já transferidos.
+         - Este arquivo está disponível com o bot. O bot ```"@exemplo_bot"``` é quem disponibilizará esse arquivo ou o autor do bot ```"@exemplo_bot"```. O usuário precisa solicitar esse arquivo ou uma lista numérica ao bot ```"@exemplo_bot"```. Caso o arquivo disponibilizado tenha outro nome é necessário renomear para ```“arquivos_disponiveis.txt”``` caso contrário o script não irá funcionar.  
+Este arquivo de texto contém a lista completa de TODOS os números de arquivo que o bot de origem reconhece. O script usa este arquivo como a "fonte da verdade" para saber quais números deve solicitar. Isso é essencial para a lógica anti-loop.
+
+   -   ```progress.json```** (Controle de Progresso)**  
+
+        - Salva o último número que foi processado com sucesso. Se o script for interrompido, ele lerá este arquivo para saber de onde deve continuar, evitando reprocessar itens já transferidos.
+
    -  ```transferencia_log.txt``` **(Log de Atividades)**
-        ◦ Registra cada passo da operação com data e hora: início do processamento de um item, envio do pedido, resposta do bot, sucesso, falha e a razão da falha. Essencial para auditoria e depuração.
+
+        - Registra cada passo da operação com data e hora: início do processamento de um item, envio do pedido, resposta do bot, sucesso, falha e a razão da falha. Essencial para auditoria e depuração.
+
    -  ```user_session.session``` **(Sessão do Telegram)**
-        ◦ Arquivo gerado pelo Pyrogram após o primeiro login bem-sucedido. Ele armazena a sua sessão autenticada, evitando que você precise fazer login a cada execução. **Nunca compartilhe este arquivo**. 
+
+        -  Arquivo gerado pelo Pyrogram após o primeiro login bem-sucedido. Ele armazena a sua sessão autenticada, evitando que você precise fazer login a cada execução. **Nunca compartilhe este arquivo**.
 
 ### 3. Instalação e Configuração
 
