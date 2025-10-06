@@ -37,7 +37,7 @@ Este arquivo de texto contém a lista completa de TODOS os números de arquivo q
 ### 3. Instalação e Configuração
 
 **3.1. Instalação de Dependências**
-O script requer a biblioteca Pyrogram. Para instalá-la, execute o seguinte comando no seu terminal: 
+O script requer a biblioteca Pyrogram. Execute o atalho do script:  ```install_requirements.bat``` para instalar as dependências. Ou se preferir instalá-la, execute o seguinte comando no seu terminal: 
 
 ```pip install pyrogram tgcrypto```
 
@@ -61,8 +61,7 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
 
 1. Garanta que todos os arquivos necessários (```send_config.json```, ```arquivos_disponiveis.txt```, etc.) estão no mesmo diretório. 
 2. Abra um terminal ou prompt de comando nesse diretório. 
-3. Execute o script com o comando: 
- ```python send_corrigido.py``` 
+3. Execute o atalho do script:  ```exec_Meduzinha.bat```. Ou se preferir execute o script com o comando: ```python send.py```.
 4. O script apresentará um menu para escolher o modo de operação.
 
 **Modos de Operação** 
