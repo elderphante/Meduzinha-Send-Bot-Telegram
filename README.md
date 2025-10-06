@@ -11,7 +11,6 @@ O arquivo original se encontra neste repositório com o nome: "send_ORIGINAL.py"
 ###  1. Visão Geral e Objetivo
 O **send_corrigido.py** é um script de automação robusto para o Telegram, projetado para realizar a seguinte tarefa: solicitar arquivos sequencialmente a um bot de origem (informando um número de catálogo) e encaminhar as respostas recebidas para um canal de destino privado.
 O script evoluiu para se tornar uma ferramenta inteligente e resiliente, incorporando mecanismos para lidar com falhas de rede, bloqueios do Telegram, erros específicos do bot e para garantir a integrabilidade das transferências através de logs detalhados e verificação de entrega.
-
 ### 2. Arquivos Essenciais
 O script depende de um conjunto de arquivos para sua configuração, operação e registro. É crucial que eles estejam no mesmo diretório do script.
    -   ```send_config.json``` **(Configuração Principal)**
@@ -28,7 +27,7 @@ O script depende de um conjunto de arquivos para sua configuração, operação 
    -  ```user_session.session``` **(Sessão do Telegram)**
         ◦ Arquivo gerado pelo Pyrogram após o primeiro login bem-sucedido. Ele armazena a sua sessão autenticada, evitando que você precise fazer login a cada execução. **Nunca compartilhe este arquivo**. 
 
-###3. Instalação e Configuração
+### 3. Instalação e Configuração
 
 **3.1. Instalação de Dependências**
 O script requer a biblioteca Pyrogram. Para instalá-la, execute o seguinte comando no seu terminal:
