@@ -2,9 +2,10 @@
 
 ###### Autor Desconhecido: Caso seja identificado o autor editarei este arquivo pposteriormente.  
 
-> **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. kkkkkkkkkkkk [Brincadeira!!!] 
+> **Disclaimer:** Eu achei este script em um grupo dentro do Telegram e aperfeiçoe o codigo a nivel Luciferiano. 
+kkkkkkkkkkkk [Brincadeira!!!] 
 Não sou o autor desse script. 
-Eu apenas dei uma melhorada no código usando a 'Gemini PRO'
+Eu apenas dei uma melhorada no código usando a 'Gemini PRO' 
 O arquivo original se encontra neste repositório com o nome: "send_ORIGINAL.py" e também está desponivel a Release zipado do mesmo.
 
 ###  1. Visão Geral e Objetivo
