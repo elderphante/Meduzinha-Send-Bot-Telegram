@@ -30,24 +30,24 @@ O script depende de um conjunto de arquivos para sua configuração, operação 
 ### 3. Instalação e Configuração
 
 **3.1. Instalação de Dependências**
-O script requer a biblioteca Pyrogram. Para instalá-la, execute o seguinte comando no seu terminal:
-    ```pip install pyrogram tgcrypto```
+O script requer a biblioteca Pyrogram. Para instalá-la, execute o seguinte comando no seu terminal: 
+
+```pip install pyrogram tgcrypto```
 
 **3.2. Configuração Inicial** (```send_config.json```)
 
-Na primeira vez que você rodar o script, ele fará uma série de perguntas para criar o arquivo ```send_config.json```. Os campos são:
+Na primeira vez que você rodar o script, ele fará uma série de perguntas para criar o arquivo ```send_config.json```. Os campos são: 
 
- 1.     ```api_id``` e ```api_hash```: Suas credenciais de desenvolvedor do Telegram. Você pode obtê-las no site my.telegram.org
+```api_id``` e ```api_hash```: Suas credenciais de desenvolvedor do Telegram. Você pode obtê-las no site my.telegram.org 
+```source_bot```: O username do bot de onde os arquivos serão solicitados (ex: ```@MeuBot```) 
 
-3.      ```source_bot```: O username do bot de onde os arquivos serão solicitados (ex: ```@MeuBot```)
+``` target_channel```: O ID do seu canal de destino. Para canais privados, geralmente começa com ```-100....``` 
 
-5.    ``` target_channel```: O ID do seu canal de destino. Para canais privados, geralmente começa com ```-100....```
+``` start_num``` e ```end_num```: O intervalo de números do catálogo (arquivos_disponiveis.txt) que você deseja processar nesta execução. 
 
-6.    ``` start_num``` e ```end_num```: O intervalo de números do catálogo (arquivos_disponiveis.txt) que você deseja processar nesta execução.
+```max_retries```: Número de vezes que o script tentará obter uma resposta do bot se ele não responder na primeira tentativa (padrão 3). 
 
-7.     ```max_retries```: Número de vezes que o script tentará obter uma resposta do bot se ele não responder na primeira tentativa (padrão 3).
-
-8.      ```humanized```: Ativa (com ```s``` ou ```sim```) ou desativa o "modo humano", que adiciona pausas aleatórias e simula a ação de "digitando" para evitar bloqueios.
+```humanized```: Ativa (com ```s``` ou ```sim```) ou desativa o "modo humano", que adiciona pausas aleatórias e simula a ação de "digitando" para evitar bloqueios.
 
 
 ### 4. Como Executar o Script
