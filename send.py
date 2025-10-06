@@ -346,7 +346,7 @@ def process_single_number(client: Client, current_number: int, cfg: dict, log_fi
     # ##################################################################
     # INÍCIO DA MODIFICAÇÃO: VERIFICAÇÃO ÚNICA
     # ##################################################################
-    max_verification_retries = 1 # Define o número de tentativas de verificação para 1.
+    max_verification_retries = 1 # Define o número de tentativas de verificação para n vezes. Recomendado deixar no mínimo '1' uma vez. Em '0' zero é possivel que o arquivo não será transferido. Quanto maior for o número de tentativas, mais lento será o processamento do script e mais demoradodo será a excução do script. 
     verification_failures = 0
     verified = False
     
@@ -507,3 +507,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
