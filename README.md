@@ -67,9 +67,9 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
 
 **Modos de Operação** 
 
-- **Procedimento Padrão**: Executa a transferência para o intervalo de números definido em ```send_config.json```, pulando os que já foram feitos (conforme ```progress.json```). 
+- **Procedimento Padrão**: Executa a transferência para o intervalo de números definido em ```send_config.json```, pulando os que já foram feitos (conforme ```progress.json```). O Procedimento Padrão pode ser interrompido a qualquer momento e ao iniciar novamente irá retornar a funcionar do ponto que parou.
 
-- **Varredura de Falhas**: Lê o ```transferencia_log.txt```, identifica todos os itens que falharam em execuções anteriores e tenta processá-los novamente.
+- **Varredura de Falhas**: Lê o ```transferencia_log.txt```, identifica todos os itens que falharam em execuções anteriores e tenta processá-los novamente. Esse modo de operção é bom ser acionado em uma ocasião, quando houver muitas falhas e fracasso que pode ser visualizado no arquivo de Log ```transferencia_log.txt ```. Essa Varredura de Falhas é acionado automaticamente ao finalizar o Modo de Operação: do Procedimento Padrão.
 
 
 ### 5. Lógica e Funcionalidades Detalhadas
