@@ -261,75 +261,81 @@ def process_single_number(client: Client, current_number: int, cfg: dict, log_fi
     """
     source_bot = cfg["source_bot"]
     target_channel = int(cfg["target_channel"]) if str(cfg["target_channel"]).lstrip('-').isdigit() else cfg["target_channel"]
-    timeout_response = float(cfg.get("timeout_response", 15))
     humanized_mode = bool(cfg.get("humanized", True))
-    max_retries = int(cfg.get("max_retries", 3))
 
     if cfg.get("penalty_mode_requests_left", 0) > 0: humanized_mode = True
 
     write_log(TRANSFER_LOG, f"{current_number} - Iniciando processamento (Modo Humanizado: {humanized_mode})")
 
-    # --- ETAPA 1: Obter o arquivo do bot (com detecção de erro) ---
+    # ##################################################################
+    # INÍCIO DA MODIFICAÇÃO: LÓGICA DE ESPERA E ANÁLISE DE RESPOSTA
+    # ##################################################################
+    # A lógica anterior baseada em timeout e retentativas foi substituída
+    # por um sistema de espera contínua que analisa as respostas do bot.
+    
+    # --- ETAPA 1: Obter o arquivo e a confirmação do bot (com espera "infinita") ---
+    if humanized_mode:
+        client.send_chat_action(source_bot, enums.ChatAction.TYPING)
+        time.sleep(random.uniform(3, 6))
+    else:
+        time.sleep(random.uniform(1, 2))
+
+    sent_msg = client.send_message(source_bot, str(current_number))
+    write_log(TRANSFER_LOG, f"[{current_number}] Pedido enviado. Aguardando resposta do bot (o script ficará pausado aqui se necessário)...")
+
     response_msg = None
-    acquisition_failures = 0
-    while acquisition_failures < max_retries:
-        if humanized_mode:
-            client.send_chat_action(source_bot, enums.ChatAction.TYPING)
-            time.sleep(random.uniform(3, 6))
-        else:
-            time.sleep(random.uniform(1, 2))
+    confirmation_received = False
+    
+    # Inicia um loop de espera que só termina quando uma resposta definitiva é recebida.
+    # Isso faz com que o script "pause" se o bot demorar para responder, como solicitado.
+    while True:
+        # Busca as últimas mensagens no chat do bot.
+        for m in fetch_history(client, source_bot, limit=10):
+            # Ignora mensagens antigas, anteriores ao nosso pedido.
+            if m.date < sent_msg.date:
+                continue
 
-        sent_msg = client.send_message(source_bot, str(current_number))
-        write_log(TRANSFER_LOG, f"[{current_number}] Pedido enviado. Aguardando resposta...")
+            # Verifica se a mensagem é de texto para analisar o conteúdo.
+            if m.text:
+                text_content = m.text.lower() # Normaliza para minúsculas
 
-        start_wait = time.time()
-        temp_response = None
-        error_message_found = False
-        
-        while time.time() - start_wait < timeout_response:
-            for m in fetch_history(client, source_bot, limit=10):
-                if m.date < sent_msg.date: continue
-                
-                # ##################################################################
-                # INÍCIO DA MODIFICAÇÃO: PROCESSO 1
-                # ##################################################################
-                # Lógica para detectar a mensagem de erro específica do bot.
-                # A frase exata "não encontrei nenhum arquivo com esse id" é procurada.
-                if m.text and "não encontrei nenhum arquivo com esse id" in m.text.lower():
-                    write_log(TRANSFER_LOG, f"[{current_number}] Bot respondeu que o arquivo não existe (ID inválido).")
-                    error_message_found = True
-                    break
-                # ##################################################################
-                # FIM DA MODIFICAÇÃO: PROCESSO 1
-                # ##################################################################
-                
-                if m.from_user and m.from_user.is_bot and message_contains_file(m):
-                    temp_response = m
-                    break
-            if temp_response or error_message_found:
-                break
-            time.sleep(1.5)
-        
-        if error_message_found:
-            write_log(log_file_to_use, f"{current_number} - Fracasso (Arquivo Inexistente no bot)")
-            save_progress(current_number)
-            return
+                # VERIFICAÇÃO CRÍTICA: O bot foi banido por copyright.
+                if "this bot is unavailable due to copyright infringement" in text_content:
+                    write_log(TRANSFER_LOG, f"[CRÍTICO] O bot {source_bot} foi desativado por violação de direitos autorais. O script será encerrado.")
+                    write_log(log_file_to_use, f"{current_number} - FALHA CRÍTICA (Bot Banido)")
+                    save_progress(current_number - 1) # Salva o progresso antes de sair
+                    sys.exit(1) # Interrompe o script completamente.
 
-        if temp_response:
-            response_msg = temp_response
-            write_log(TRANSFER_LOG, f"[{current_number}] Resposta do bot recebida com sucesso.")
-            break
-        else:
-            acquisition_failures += 1
-            write_log(TRANSFER_LOG, f"[AVISO] Bot não respondeu para {current_number}. Tentativa {acquisition_failures}/{max_retries}.")
-            if acquisition_failures >= max_retries:
-                write_log(TRANSFER_LOG, f"[CRÍTICO] Item {current_number} falhou {max_retries} vezes (sem resposta). Será ignorado.")
-                write_log(log_file_to_use, f"{current_number} - Ignorado (Após {max_retries} falhas de resposta do bot)")
-                save_progress(current_number)
-                return
+                # VERIFICAÇÃO DE ARQUIVO INEXISTENTE: O bot informa que o ID não foi encontrado.
+                if "desculpe, não encontrei nenhum arquivo com esse id" in text_content:
+                    write_log(TRANSFER_LOG, f"[{current_number}] Bot respondeu que o arquivo não existe: 'Desculpe, não encontrei...'.")
+                    write_log(log_file_to_use, f"{current_number} - Fracasso (Arquivo Inexistente no bot)")
+                    save_progress(current_number)
+                    return # Sai da função para processar o próximo número.
+
+                # VERIFICAÇÃO DE SUCESSO: O bot envia a mensagem de confirmação de texto.
+                if "aqui está o arquivo solicitado" in text_content:
+                    confirmation_received = True
+
+            # VERIFICAÇÃO DE ARQUIVO: A mensagem contém um arquivo para transferir.
+            if message_contains_file(m):
+                response_msg = m # Armazena a mensagem com o arquivo.
+
+        # CONDIÇÃO DE SAÍDA DO LOOP: Prossegue apenas se o arquivo E a confirmação de texto foram recebidos.
+        if response_msg and confirmation_received:
+            write_log(TRANSFER_LOG, f"[{current_number}] Resposta do bot (arquivo + confirmação de texto) recebida com sucesso.")
+            break # Sai do loop de espera para iniciar a transferência.
+
+        # Pausa para não sobrecarregar a API do Telegram. O script fica "pausado" aqui, aguardando.
+        time.sleep(2)
+    # ##################################################################
+    # FIM DA MODIFICAÇÃO
+    # ##################################################################
 
     # --- ETAPA 2: Enviar e Verificar ---
     if not response_msg:
+        # Este bloco teoricamente não deve ser alcançado com a nova lógica, mas é mantido como segurança.
+        write_log(TRANSFER_LOG, f"[ERRO INESPERADO] Saiu do loop de espera sem uma mensagem de arquivo para {current_number}.")
         return
 
     # --- ETAPA 2: Enviar e Verificar (com tentativa única) ---
@@ -395,39 +401,65 @@ def process_numbers_wrapper(client: Client, numbers_to_process: List[int], cfg: 
     # automaticamente avança para o PRÓXIMO NÚMERO VÁLIDO da lista.
     # ######################################################################
     for current_number in numbers_to_process:
-        try:
-            if not is_reprocessing and read_transfer_status(current_number) == "sucesso":
-                write_log(TRANSFER_LOG, f"{current_number} - Já consta como 'Sucesso' no log. Pulando.")
-                continue
+        # Verifica o status antes de entrar no loop de retentativa.
+        if not is_reprocessing and read_transfer_status(current_number) == "sucesso":
+            write_log(TRANSFER_LOG, f"{current_number} - Já consta como 'Sucesso' no log. Pulando.")
+            continue
 
-            process_single_number(client, current_number, cfg, log_file_to_use)
+        # ##################################################################
+        # INÍCIO DA MODIFICAÇÃO: Loop de retentativa para falhas de rede.
+        # ##################################################################
+        # Foi adicionado um loop 'while' para garantir que, em caso de erro de rede,
+        # o script tente processar o MESMO número novamente após um tempo de espera,
+        # em vez de simplesmente pular para o próximo.
+        network_retry_successful = False
+        while not network_retry_successful:
+            try:
+                # Chama a função principal de processamento.
+                process_single_number(client, current_number, cfg, log_file_to_use)
+                
+                # Se a função acima for concluída sem erros, o flag é definido como True
+                # para sair do loop 'while' e avançar para o próximo número.
+                network_retry_successful = True
 
-        except errors.FloodWait as e:
-            wait_time = e.value + 15
-            write_log(TRANSFER_LOG, f"[FLOODWAIT] Bloqueio de {e.value}s detectado. Aguardando {wait_time}s e reiniciando.")
-            append_restart_log(f"FloodWait de {e.value}s no item {current_number}")
-            save_progress(current_number - 1)
-            
-            # Ativa o modo de penalidade após múltiplos reinícios
-            if load_restart_count() < 3:
+            # NOVA FUNCIONALIDADE: Tratamento de erro de rede com nova tentativa.
+            except (errors.RPCError, ConnectionError, TimeoutError, socket.gaierror) as e:
+                wait_time = 4 * 60  # 4 minutos
+                write_log(TRANSFER_LOG, f"[ERRO DE REDE] {type(e).__name__}: {e}. O script fará uma nova tentativa para o número {current_number} em 4 minutos.")
                 time.sleep(wait_time)
-                do_restart()
-            else:
-                write_log(TRANSFER_LOG, "[CRÍTICO] Múltiplos reinícios. Ativando modo penalidade.")
-                cfg["penalty_mode_requests_left"] = 100
-                cfg["humanized"] = True
-                save_config(cfg)
-                time.sleep(wait_time)
-                do_restart()
-        except (errors.RPCError, ConnectionError, TimeoutError, socket.gaierror) as e:
-            write_log(TRANSFER_LOG, f"[ERRO DE REDE] {type(e).__name__}: {e}. Aguardando 45s e continuando.")
-            time.sleep(45); continue
-        except KeyboardInterrupt:
-            write_log(TRANSFER_LOG, "[SISTEMA] Interrupção pelo usuário. Progresso salvo. Encerrando.")
-            save_progress(current_number - 1); return
-        except Exception as e:
-            write_log(TRANSFER_LOG, f"[ERRO INESPERADO] {type(e).__name__}: {e}. Aguardando 20s e continuando.")
-            time.sleep(20); continue
+                # O loop 'while' irá repetir a tentativa para o mesmo 'current_number'
+                # porque 'network_retry_successful' permanece 'False'.
+
+            # As lógicas de exceção abaixo foram mantidas como no original.
+            except errors.FloodWait as e:
+                wait_time = e.value + 15
+                write_log(TRANSFER_LOG, f"[FLOODWAIT] Bloqueio de {e.value}s detectado. Aguardando {wait_time}s e reiniciando.")
+                append_restart_log(f"FloodWait de {e.value}s no item {current_number}")
+                save_progress(current_number - 1)
+                
+                if load_restart_count() < 3:
+                    time.sleep(wait_time)
+                    do_restart()
+                else:
+                    write_log(TRANSFER_LOG, "[CRÍTICO] Múltiplos reinícios. Ativando modo penalidade.")
+                    cfg["penalty_mode_requests_left"] = 100
+                    cfg["humanized"] = True
+                    save_config(cfg)
+                    time.sleep(wait_time)
+                    do_restart()
+            except KeyboardInterrupt:
+                write_log(TRANSFER_LOG, "[SISTEMA] Interrupção pelo usuário. Progresso salvo. Encerrando.")
+                save_progress(current_number - 1)
+                return
+            except Exception as e:
+                write_log(TRANSFER_LOG, f"[ERRO INESPERADO] {type(e).__name__}: {e}. Aguardando 20s e pulando para o próximo número.")
+                time.sleep(20)
+                # Para um erro inesperado, quebramos o loop 'while' para não ficar preso.
+                network_retry_successful = True
+        # ##################################################################
+        # FIM DA MODIFICAÇÃO
+        # ##################################################################
+
 
 # --- Lógica de Inicialização ---
 def main():
@@ -507,4 +539,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
