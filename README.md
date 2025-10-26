@@ -124,4 +124,4 @@ Na primeira vez que você rodar o script, ele fará uma série de perguntas para
 
 - **Remoção das Tentativas de Verificação**: A verificação repetitiva de 3 tentativas foi removida. O script agora faz uma verificação única e mais robusta após o envio. Se a verificação falhar, ele registra o erro e continua, sem insistir desnecessariamente. 
 
-## APROVEITE!!😎
+## APROVEITE!!😎 �
